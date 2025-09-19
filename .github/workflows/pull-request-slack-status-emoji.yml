@@ -1,0 +1,22 @@
+name: New pull request slack status emoji
+
+# Will work togheter with 'New pull request slack notification' and add reactions to the post depending on PR status
+
+# How to activate:
+# 1. This action is dependent on 'New pull request slack notification'. Follow setup settings for this action.
+# 2. Success!
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [develop, master]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+
+jobs:
+  new_pull_request_job:
+    uses: grebban/github-workflows/.github/workflows/new-pr-slack-status-emoji.yml@master
+    with:
+      slack-channel-id: ${{ vars.SLACK_PR_NOTIFICATION_CHANNEL_ID }}
+    secrets:
+      slack-bot-token: ${{ secrets.SLACK_BOT_TOKEN }}

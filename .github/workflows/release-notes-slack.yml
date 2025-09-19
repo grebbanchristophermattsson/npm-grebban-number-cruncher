@@ -1,0 +1,15 @@
+name: Slack Release Notes
+
+on:
+  release:
+    types: [published]
+
+env:
+  HUSKY: 0
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  NPM_TOKEN: ${{ secrets.NPM_READ_TOKEN }}
+
+jobs:
+  slack_release_notes:
+    uses: grebban/github-workflows/.github/workflows/slack-release.yml@master
+    secrets: inherit

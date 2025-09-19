@@ -1,0 +1,15 @@
+name: Auto-Assign PR Creator
+
+# Will assign PR creator as assigne
+
+# How to activate:
+# 1. Do nothing
+# 2. Success!
+
+on:
+  pull_request:
+    types: [opened]
+    
+jobs:
+  auto-assign:
+    uses: grebban/github-workflows/.github/workflows/auto-assign-pr-creator.yml@master

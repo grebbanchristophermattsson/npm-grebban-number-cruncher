@@ -1,0 +1,36 @@
+name: Commit Lint (commit)
+
+on:
+  push:
+    branches:
+      - '**'
+      - '!master'
+      - '!develop'
+
+env:
+  HUSKY: 0
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  NPM_TOKEN: ${{ secrets.NPM_READ_TOKEN }}
+
+jobs:
+  commit-lint-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create .npmrc file
+        run: echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ".npmrc"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate commit-msg
+        run: npx commitlint --from=HEAD~1

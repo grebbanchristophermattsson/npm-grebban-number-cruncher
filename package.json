@@ -1,0 +1,76 @@
+{
+  "name": "@grebban/npm-package-template",
+  "version": "1.0.0",
+  "description": "NPM template",
+  "engines": {
+    "npm": ">=8",
+    "node": ">=20"
+  },
+  "scripts": {
+    "prebuild": "rimraf build",
+    "build": "npm run build:legacy",
+    "build:new": "npm run build:cjs && npm run build:esm && npm run build:types",
+    "build:cjs": "tsc -b ./tsconfig.cjs.json",
+    "build:esm": "tsc -b ./tsconfig.esm.json",
+    "build:types": "tsc -b ./tsconfig.types.json",
+    "build:legacy": "tsc -b ./tsconfig.legacy.json",
+    "clean": "rimraf docs && rimraf wiki && rimraf build && rimraf .caches && rimraf node_modules",
+    "predocs": "rimraf docs",
+    "docs": "typedoc",
+    "lint": "eslint ./src --ext .js,.ts,.jsx,.tsx",
+    "prepare": "husky",
+    "prepublishOnly": "npm run build",
+    "postci": "npm run build",
+    "test": "jest",
+    "validate": "npm run lint && npm run test",
+    "prewiki": "npm run docs && rimraf wiki",
+    "wiki": "typedoc --options typedoc-wiki.config.mjs"
+  },
+  "author": "Grebban Design AB",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": "https://github.com/grebban/npm-package-template/issues",
+  "homepage": "https://github.com/grebban/npm-package-template#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/grebban/npm-package-template.git"
+  },
+  "files": [
+    "build/**/*",
+    "src/**/*"
+  ],
+  "exports": {
+    "./*": "./build/*"
+  },
+  "types": "build/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "*": [
+        "build/*",
+        "build/index.d.ts"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@grebban/commitlint-config": "^0.0.2",
+    "@grebban/eslint-config-grebban": "^1.0.0",
+    "@grebban/typescript-config": "^0.0.3",
+    "@jest/globals": "^29.7.0",
+    "@types/is-ci": "3.0.4",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.10",
+    "conventional-changelog-conventionalcommits": "^8.0.0",
+    "husky": "^9.1.7",
+    "is-ci": "^4.1.0",
+    "jest": "^29.7.0",
+    "rimraf": "^6.0.1",
+    "semantic-release": "^24.2.1",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "typedoc": "^0.27.6",
+    "typedoc-github-wiki-theme": "^2.1.0",
+    "typedoc-plugin-markdown": "^4.4.1",
+    "typedoc-plugin-merge-modules": "^6.1.0",
+    "typescript": "^5.7.3"
+  }
+}

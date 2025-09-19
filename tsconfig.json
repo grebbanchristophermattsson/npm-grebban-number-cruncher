@@ -1,0 +1,31 @@
+{
+    "compileOnSave": false,
+    "compilerOptions": {
+        "baseUrl": "./src",
+        "rootDir": "./",
+        "outDir": "./build",
+        "types": [],
+        "allowJs": true,
+        "paths": {},
+        "target": "es6",
+        "lib": [
+            "dom",
+            "es2015",
+            "dom.iterable",
+            "esnext"
+        ],
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "strict": true,
+        "forceConsistentCasingInFileNames": true,
+        "module": "esnext",
+        "moduleResolution": "node",
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+        "jsx": "react-jsx",
+        "noEmitOnError": true,
+        "importHelpers": true,
+        "inlineSourceMap": true,
+        "skipLibCheck": true
+    }
+}

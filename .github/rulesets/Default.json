@@ -1,0 +1,26 @@
+{
+  "id": 3547659,
+  "name": "Default",
+  "target": "branch",
+  "source_type": "Repository",
+  "source": "grebban/npm-package-template",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "refs/heads/master",
+        "refs/heads/develop"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "deletion"
+    },
+    {
+      "type": "non_fast_forward"
+    }
+  ],
+  "bypass_actors": []
+}

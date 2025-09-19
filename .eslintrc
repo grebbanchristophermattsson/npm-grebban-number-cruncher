@@ -1,0 +1,16 @@
+{
+    "root": true,
+    "extends": [
+        "@grebban/eslint-config-grebban"
+    ],
+    "ignorePatterns": [
+        "**/node_modules/**",
+        "**/docs/**",
+        "**/build/**"
+    ],
+    "parserOptions": {
+        "sourceType": "module",
+        "project": true,
+        "tsconfigRootDir": "./"
+    }
+}

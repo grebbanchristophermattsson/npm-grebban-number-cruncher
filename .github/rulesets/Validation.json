@@ -1,0 +1,41 @@
+{
+  "id": 3422002,
+  "name": "Validation",
+  "target": "branch",
+  "source_type": "Repository",
+  "source": "grebban/npm-package-template",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "refs/heads/develop",
+        "refs/heads/master"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": true,
+        "required_status_checks": [
+          {
+            "context": "code-build",
+            "integration_id": 15368
+          },
+          {
+            "context": "code-lint",
+            "integration_id": 15368
+          },
+          {
+            "context": "code-test",
+            "integration_id": 15368
+          }
+        ]
+      }
+    }
+  ],
+  "bypass_actors": []
+}

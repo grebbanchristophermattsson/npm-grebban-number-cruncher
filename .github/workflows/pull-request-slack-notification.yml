@@ -1,0 +1,28 @@
+name: New pull request slack notification
+
+# Will try to post a post in a slack channel when a new PR is published
+
+# How to activate:
+# 1. Add SLACK_PR_NOTIFICATION_CHANNEL_ID in Github under Settings > Secrets and variables > Actions > Repository variables
+#    The cannel id can be found at the bottom of the channel settings overlay in Slack.
+# 2. The SLACK_BOT_TOKEN secret should be added on Organization-level and should therefor already be added.
+# 3. Invite GrebBot (Read/write) to the wanted channel
+# 4. Success!
+
+# Settings in PR-description
+# The bot will look for '- Asana Task URL:' and add the following link to the posted message
+# The bot will only post if 'Post to Slack: Yes' is present in the PR description
+
+on:
+  pull_request:
+    # This action will run on new PRs and when a PR is changed from draft to ready for review
+    types: [opened, ready_for_review]
+    branches: [develop, master]
+
+jobs:
+  new_pull_request_job:
+    uses: grebban/github-workflows/.github/workflows/new-pr-slack-notification.yml@master
+    with:
+      slack-channel-id: ${{ vars.SLACK_PR_NOTIFICATION_CHANNEL_ID }}
+    secrets:
+      slack-bot-token: ${{ secrets.SLACK_BOT_TOKEN }}

@@ -1,0 +1,31 @@
+name: Auto-Assign Reviewers
+
+# Will automatically assign reviewers on new PR's
+
+# How to activate:
+# 1. Adjust the variables below
+# 2. Success!
+
+on:
+  pull_request:
+    # This action will run on new PRs and when a PR is changed from draft to ready for review
+    types: [opened, ready_for_review]
+  
+jobs:
+  auto-assign:
+    uses: grebban/github-workflows/.github/workflows/auto-assign-reviewers.yml@master
+    secrets:
+      github-token: ${{ secrets.ASSIGN_REVIEWERS_GITHUB_TOKEN }}
+    with:
+      # This user will be added on all published PR's
+      lead-tech-developer: grebbansannehed
+      # Add a comma seperated list of users that will never be selected
+      exclude-users: 
+      # Add a comma seperated list of user to randomly select for PR's
+      list-users:
+      # How many list-users should randomly be selected
+      list-users-reviewers: 0
+      # Add a team to randomly select users from
+      team: frontend-packages
+      # How many users from the team should randomly be selected
+      team-reviewers: 2

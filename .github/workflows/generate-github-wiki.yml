@@ -1,0 +1,61 @@
+name: Generate GitHub Wiki
+
+on:
+  push:
+    branches:
+      - master
+
+concurrency:
+  group: wiki
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+env:
+  HUSKY: 0
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  NPM_TOKEN: ${{ secrets.NPM_READ_TOKEN }}
+
+jobs:
+  generate-github-wiki:
+    name: Publish to GitHub Wiki
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          repository: ${{github.repository}}
+          path: ${{github.repository}}
+
+      - name: Create .npmrc file
+        run: |
+          cd $GITHUB_WORKSPACE/${{github.repository}}
+          echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ".npmrc"
+
+      - name: Install dependencies
+        run: |  
+          cd $GITHUB_WORKSPACE/${{github.repository}}
+          npm ci
+
+      - name: Generate Wiki
+        run: |
+          cd $GITHUB_WORKSPACE/${{github.repository}}
+          npm run wiki
+
+      - name: Checkout Wiki
+        uses: actions/checkout@v4
+        with:
+          repository: ${{github.repository}}.wiki
+          path: ${{github.repository}}.wiki
+
+      - name: Push to wiki
+        run: |
+          set -e
+          cd $GITHUB_WORKSPACE/${{github.repository}}.wiki
+          rm *.md
+          cp -r $GITHUB_WORKSPACE/${{github.repository}}/wiki/* .
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add .
+          git diff-index --quiet HEAD || git commit -m "action: wiki sync" && git push

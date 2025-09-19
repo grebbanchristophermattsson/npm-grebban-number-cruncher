@@ -1,7 +1,7 @@
 {
-  "name": "@grebban/npm-package-template",
-  "version": "1.0.0",
-  "description": "NPM template",
+  "name": "@grebban/npm-grebban-number-cruncher",
+  "version": "v1.0.0-development.1",
+  "description": "A package for crunching numbers",
   "engines": {
     "npm": ">=8",
     "node": ">=20"
@@ -29,11 +29,11 @@
   "author": "Grebban Design AB",
   "license": "ISC",
   "type": "commonjs",
-  "bugs": "https://github.com/grebban/npm-package-template/issues",
-  "homepage": "https://github.com/grebban/npm-package-template#readme",
+  "bugs": "https://github.com/grebban/npm-grebban-number-cruncher/issues",
+  "homepage": "https://github.com/grebban/npm-grebban-number-cruncher#readme",
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/grebban/npm-package-template.git"
+    "url": "git+ssh://git@github.com/grebban/npm-grebban-number-cruncher.git"
   },
   "files": [
     "build/**/*",
